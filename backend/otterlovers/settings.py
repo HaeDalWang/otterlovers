@@ -67,10 +67,13 @@ DATABASES = {
     }
 }
 
-# MongoDB 설정
-MONGODB_SETTINGS = {
-    'host': config('MONGODB_HOST', default='mongodb://mongo:27017/otterlovers')
-}
+# MongoDB 설정 (MongoEngine)
+import mongoengine
+mongoengine.connect(
+    db='otterlovers',
+    host=config('MONGODB_HOST', default='mongo'),
+    port=int(config('MONGODB_PORT', default='27017'))
+)
 
 # MinIO 설정
 AWS_ACCESS_KEY_ID = config('MINIO_ACCESS_KEY', default='minioadmin')
