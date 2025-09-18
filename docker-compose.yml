@@ -1,0 +1,103 @@
+version: '3.8'
+
+services:
+  # PostgreSQL 데이터베이스
+  postgres:
+    image: postgres:15-alpine
+    container_name: otterlovers_postgres
+    environment:
+      POSTGRES_DB: otterlovers
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - otterlovers_network
+
+  # MongoDB 데이터베이스
+  mongo:
+    image: mongo:7
+    container_name: otterlovers_mongo
+    environment:
+      MONGO_INITDB_DATABASE: otterlovers
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27017:27017"
+    networks:
+      - otterlovers_network
+
+  # MinIO 객체 스토리지
+  minio:
+    image: minio/minio:latest
+    container_name: otterlovers_minio
+    environment:
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin
+    volumes:
+      - minio_data:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    command: server /data --console-address ":9001"
+    networks:
+      - otterlovers_network
+
+  # Django 웹 애플리케이션
+  web:
+    build: ./backend
+    container_name: otterlovers_web
+    environment:
+      - SECRET_KEY=your-secret-key-here
+      - DEBUG=True
+      - POSTGRES_DB=otterlovers
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - MONGODB_HOST=mongodb://mongo:27017/otterlovers
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRET_KEY=minioadmin
+      - MINIO_BUCKET=otterlovers
+      - MINIO_ENDPOINT=http://minio:9000
+    volumes:
+      - ./backend:/app
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - mongo
+      - minio
+    networks:
+      - otterlovers_network
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py collectstatic --noinput &&
+             python manage.py runserver 0.0.0.0:8000"
+
+  # Redis (캐싱 및 세션 스토어용)
+  redis:
+    image: redis:7-alpine
+    container_name: otterlovers_redis
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - otterlovers_network
+
+volumes:
+  postgres_data:
+  mongo_data:
+  minio_data:
+  static_volume:
+  media_volume:
+  redis_data:
+
+networks:
+  otterlovers_network:
+    driver: bridge

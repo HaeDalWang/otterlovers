@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OtterLovers 🦦</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 600px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .feature {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .feature h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        .feature p {
+            color: #666;
+            margin: 0;
+        }
+        .api-links {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+        .api-link {
+            display: inline-block;
+            margin: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: background 0.3s;
+        }
+        .api-link:hover {
+            background: #5a6fd8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>OtterLovers 🦦</h1>
+        <p class="subtitle">전 세계 수달/해달 애호가들이 모이는 커뮤니티 플랫폼</p>
+        
+        <div class="features">
+            <div class="feature">
+                <h3>📸 사진/영상 공유</h3>
+                <p>귀여운 수달 사진과 영상을 공유하고 감상하세요</p>
+            </div>
+            <div class="feature">
+                <h3>🌊 보호 활동</h3>
+                <p>수달 보호 프로젝트에 참여하고 정보를 공유하세요</p>
+            </div>
+            <div class="feature">
+                <h3>🏛️ 수족관 후기</h3>
+                <p>수족관 방문 후기를 작성하고 추천 정보를 얻으세요</p>
+            </div>
+            <div class="feature">
+                <h3>🛍️ 굿즈 거래</h3>
+                <p>수달 관련 굿즈를 사고팔고 교환하세요</p>
+            </div>
+        </div>
+
+        <div class="api-links">
+            <h3>API 엔드포인트</h3>
+            <a href="/api/posts/" class="api-link">게시물</a>
+            <a href="/api/conservation/projects/" class="api-link">보호 활동</a>
+            <a href="/api/reviews/aquariums/" class="api-link">수족관</a>
+            <a href="/api/marketplace/products/" class="api-link">굿즈 마켓</a>
+            <a href="/admin/" class="api-link">관리자</a>
+        </div>
+    </div>
+</body>
+</html>
